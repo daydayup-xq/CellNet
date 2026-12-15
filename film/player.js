@@ -51,15 +51,15 @@
     [46, 'Allelic effects', '预测等位基因效应',
       'CellNet compares reference and alternative DNA sequences in the same cell to predict how a variant may shift expression. The predicted effect can differ between cell states.',
       'CellNet 在相同细胞背景下比较参考与替代等位基因的 DNA 序列，预测变异对基因表达的影响。这种影响可能随细胞状态而变化。'],
-    [50, 'RNA partners', '推断 RNA 伙伴',
-      'CellNet uses the full transcriptome to infer coding partners for each RNA. For MALAT1, it highlights PF4 in platelets and LYZ in monocytes. These predictions describe functional associations and cannot establish direct physical binding.',
-      'CellNet 根据细胞的全转录组推断每条 RNA 的编码伙伴。以 MALAT1 为例，在血小板中突出的是 PF4，在单核细胞中则是 LYZ。连线表示模型推断的功能关联，不能证明分子直接结合。'],
-    [54, 'Partner retention', '伙伴保留率',
-      'For 15,638 RNAs across 25 human organs, researchers ranked coding partners by the similarity of their CellNet features in each context. Retention is the fraction of the top 30 partners shared between cell types in one organ or between organs for one cell type.',
-      '研究人员分析了 25 个人体器官中的 15,638 条 RNA，按 CellNet 在每种细胞环境中提取的特征相似度，为每条 RNA 选出排名前 30 的编码伙伴。比较同一器官内不同细胞类型，或不同器官中的同一细胞类型，两份名单共有的伙伴数除以 30 就是保留率。'],
-    [58, 'Stability and plasticity', '稳定性与可塑性',
-      'The more partners two lists share, the more stable the network. CellNet revealed a continuous spectrum from stability to plasticity across human organs. A separate analysis confirmed that long non-coding RNAs change partners more often than coding genes in glioblastomas.',
-      '两份名单重叠越多，网络越稳定。通过比较伙伴保留率，CellNet 揭示了人体器官中从稳定到可塑的连续谱。对胶质母细胞瘤的独立分析也发现，长链非编码 RNA 比编码基因更常更换伙伴。'],
+    [50, 'Which genes are linked to this RNA?', '哪些基因与这条 RNA 有关？',
+      'CellNet uses information about all the RNAs measured in a cell to predict which genes have related functions. We call these genes the RNA’s partners. For MALAT1, examples include PF4 in platelets and LYZ in monocytes. The predictions do not tell us whether the molecules touch.',
+      'CellNet 根据细胞中测到的各种 RNA，预测哪些基因和这条 RNA 的功能有关。我们把这些基因叫作它的“伙伴”。例如，CellNet 预测 MALAT1 的伙伴在血小板中包括 PF4，在单核细胞中包括 LYZ。它们是否直接接触，还需要实验验证。'],
+    [54, 'Which partners are the same?', '哪些伙伴相同？',
+      'For the same RNA, CellNet picks the 30 most closely related genes in each of two cell types. In this example, 24 genes appear in both rows. The lines connect them. The other six in each row are different. These numbers illustrate the comparison and are not measured results for MALAT1.',
+      '对同一种 RNA，CellNet 在两种细胞中各找出与它最相关的 30 个基因。图里，连线的 24 个基因在两排里都有，剩下的 6 个各不相同。这里用 24 和 6 举例，不能当作 MALAT1 的实测结果。'],
+    [58, 'How much do partners change?', '伙伴会变多少？',
+      'CellNet compared 15,638 RNAs across 25 human organs. When we compare different cell types or organs, some RNAs keep nearly all their partners. Others keep very few. We see every degree of change in between.',
+      'CellNet 比较了 25 个人体器官中的 15,638 种 RNA。换一种细胞或换一个器官，有些 RNA 的伙伴几乎不变，有些换了很多。从变化小到变化大，中间各种情况都有。'],
     [62, 'Stable networks', '稳定的伙伴网络',
       'Ancient, essential coding genes often retain the same partners. Genes at this end of the spectrum more often have broad promoters and show stronger purifying selection.',
       '古老、必需的编码基因往往保留相似的伙伴。在连续谱的稳定端，基因更常具有宽型启动子，也受到更强的纯化选择。'],
@@ -157,8 +157,8 @@
     language.setAttribute('aria-label', t('切换至中文版', 'Switch to English'));
 
     const download = byId('video-download');
-    download.href = `cellnet-film-${lang}.mp4?v=12`;
-    film.poster = t('poster.jpg?v=12', 'poster-zh.jpg?v=12');
+    download.href = `cellnet-film-${lang}.mp4?v=13`;
+    film.poster = t('poster.jpg?v=13', 'poster-zh.jpg?v=13');
     film.src = download.href;
     film.load();
     if (position > 0) film.currentTime = position;
