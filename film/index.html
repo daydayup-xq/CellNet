@@ -4,65 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafbf8">
-  <title>CellNet — A panoramic view of the cell · The film</title>
-  <meta name="description" content="A 44-second music-led film. DNA unlocks the gene vocabulary. Images make panoramic modelling practical. Explore unmeasured genes and the functional programmes associated with non-coding RNA.">
+  <title>CellNet — Panoramic modelling of single-cell transcriptomes</title>
+  <meta name="description" content="In 74 seconds, see how CellNet maps tens of thousands of genes to a single image to identify cell states, predict gene expression and trace RNA partners across cells and organs.">
   <link rel="canonical" href="https://cellnet.top/film/">
-  <meta property="og:title" content="CellNet: A panoramic view of the cell — The film">
+  <meta property="og:title" content="CellNet — Panoramic modelling of single-cell transcriptomes">
   <meta property="og:type" content="video.other">
-  <meta property="og:image" content="https://cellnet.top/film/poster.jpg?v=7">
+  <meta property="og:image" content="https://cellnet.top/film/poster.jpg?v=12">
   <link rel="icon" href="../assets/cellnet-logo-transparent.png">
-  <link rel="stylesheet" href="film.css?v=7">
-  <script type="module" src="player.js?v=7"></script>
+  <link rel="stylesheet" href="film.css?v=12">
+  <script defer src="player.js?v=12"></script>
 </head>
 <body>
-  <a class="skip" href="#film">Skip to film</a>
+  <a class="skip" href="#film" data-zh="跳至短片">Skip to film</a>
   <header class="film-header">
-    <a class="brand" href="../" aria-label="CellNet home"><img src="../assets/cellnet-logo-transparent.png" alt="CellNet" width="1944" height="809"></a>
-    <a class="back" href="../">← Back to the research</a>
+    <a class="brand" href="../"><img src="../assets/cellnet-logo-transparent.png" alt="CellNet" width="1944" height="809"></a>
+    <a class="back" href="../" data-zh="← 返回研究主页">← Back to the research</a>
+    <button class="language" type="button" id="language" lang="zh-CN" hidden>中文</button>
   </header>
   <main>
-    <div class="film-intro"><p class="eyebrow">THE CELLNET FILM · 44 SECONDS</p><h1>Panoramic transcriptome modelling</h1></div>
-    <audio id="soundtrack" preload="metadata"></audio>
-    <section class="player" id="film" aria-label="CellNet research film">
-      <div class="screen" id="screen" tabindex="0" role="group" aria-label="Film canvas. Space to play or pause; left and right arrows to seek.">
-        <canvas id="film-canvas" width="1920" height="1080" role="img" aria-label="CellNet research film. An accessible description of each chapter is available below."></canvas>
-        <div class="loading" id="loading" role="status">Preparing the film…</div>
-        <button class="start" id="start" type="button" aria-label="Play the film" hidden><span class="play-symbol" aria-hidden="true">▶</span><span>Play with sound</span><small>00:44</small></button>
-      </div>
-      <div class="controls" id="controls">
-        <button class="control play" id="play" type="button" disabled aria-label="Play"><span id="play-icon" aria-hidden="true">▶</span></button>
-        <button class="control replay" id="replay" type="button" disabled aria-label="Replay"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
-        <output id="time" class="time" aria-label="Playback time">00:00 / 00:44</output>
-        <label class="seek-label" for="seek"><span class="sr-only">Film position in seconds</span><input id="seek" type="range" min="0" max="44" step="0.1" value="0" disabled aria-valuetext="0 seconds of 44 seconds"></label>
-        <button class="control" id="sound" type="button" aria-label="Mute" aria-pressed="false" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 4 5 8H2v8h3l5 4Z"/><path id="sound-waves" d="M14 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path id="sound-off" style="display:none" d="m15 9 6 6m0-6-6 6"/></svg></button>
-        <span class="chapter-label" id="chapter-label"></span>
-        <button class="control" id="fullscreen" type="button" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
-      </div>
-      <p class="sr-only" id="scene-announcement" aria-live="polite"></p>
+    <div class="film-intro">
+      <p class="eyebrow" data-zh="CELLNET 宣传片 · 74 秒">THE CELLNET FILM · 74 SECONDS</p>
+      <h1 id="film-title" data-zh="单细胞转录组全景建模">Panoramic modelling of single-cell transcriptomes</h1>
+    </div>
+    <section class="player" aria-labelledby="film-title">
+      <video id="film" width="1920" height="1080" controls playsinline preload="metadata" tabindex="0" aria-labelledby="film-title" aria-describedby="film-caption" hidden></video>
+      <noscript>
+        <video width="1920" height="1080" controls playsinline preload="metadata" poster="poster.jpg?v=12" src="cellnet-film-en.mp4?v=12"></video>
+        <a href="cellnet-film-zh.mp4?v=12" lang="zh-CN">观看中文版</a>
+      </noscript>
     </section>
-    <p id="audio-status" class="audio-status" role="status" hidden></p>
-    <div class="film-meta"><span>Two foundations. Discovery at scale.</span><a id="video-download" href="cellnet-film-en.mp4?v=7" download>Download film · MP4 ↓</a></div>
-    <nav class="chapters" id="chapters" aria-label="Film chapters"></nav>
+    <p id="playback-status" role="status" hidden></p>
+    <div class="film-meta">
+      <p id="film-caption" data-zh="CellNet 从 40 个物种的 2.31 亿个细胞中学习。它用整幅转录组图像识别细胞状态，也用这幅图像推断每条 RNA 在这个细胞中的伙伴。">Trained on 231 million cells from 40 species, CellNet uses the full transcriptome image to identify a cell’s state and infer RNA partners within that cell.</p>
+      <div class="film-actions">
+        <button id="replay" type="button" data-zh="↺ 重播" hidden>↺ Replay</button>
+        <a id="video-download" href="cellnet-film-en.mp4?v=12" data-zh="下载短片 · MP4 ↓" download>Download film · MP4 ↓</a>
+      </div>
+    </div>
+    <nav class="chapters" id="chapters" aria-label="Film chapters" hidden></nav>
     <section class="discovery" aria-labelledby="discovery-title">
-      <p class="eyebrow">THE BIOLOGICAL POSSIBILITY</p>
-      <h2 id="discovery-title">Explore the unmeasured.<br>Reveal biological <em>connections.</em></h2>
+      <p class="eyebrow" data-zh="从模型到发现">FROM MODEL TO DISCOVERY</p>
+      <h2 id="discovery-title"><span data-zh="从整幅转录组图像，">What can one cell’s transcriptome </span><em data-zh="看见 RNA 伙伴网络">tell us about RNA partners?</em></h2>
       <div class="design-logic">
-        <article><span class="eyebrow">DNA · CODING AND NON-CODING</span><h3>DNA unlocks the gene vocabulary.</h3><p>DNA-derived identities bring coding and non-coding genes into one shared language for modelling. Each cell’s expression values fill fixed gene positions to form a transcriptome image.</p></article>
-        <article><span class="eyebrow">IMAGES · PRACTICAL COMPUTE</span><h3>The panorama, within reach.</h3><p>Image patches group many genes into a compact token grid, making panoramic transcriptome modelling computationally practical.</p></article>
-      </div>
-      <div class="value-rows">
-        <a class="value-row" href="../#research"><span class="value-number">01</span><div><h3>See the rare. Resolve the state.</h3><p>Distinguish rare cell populations and condition-associated states. Connect cellular identity to the biology of tissues.</p></div><span aria-hidden="true">↗</span></a>
-        <a class="value-row" href="../assets/figures/figure-3.pdf" target="_blank" rel="noopener noreferrer"><span class="value-number">02</span><div><h3>Explore beyond measured genes.</h3><p>Expand the gene space available for biological exploration. Predict expression beyond an assay’s measured genes to investigate cell states and spatial expression patterns.</p></div><span aria-hidden="true">↗</span></a>
-        <a class="value-row" href="../#research"><span class="value-number">03</span><div><h3>Non-coding RNA. Functional connections.</h3><p>Start with non-coding RNA and retrieve associated gene programmes. Connect underexplored transcripts to developmental and neural biology.</p></div><span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="resource-duo">
-        <a href="../#image-atlas"><span class="eyebrow">OPEN FOR DISCOVERY</span><h3>Image Atlas <span aria-hidden="true">↗</span></h3><p>An open, large-scale image collection. Explore cellular diversity and build on a shared visual foundation.</p></a>
-        <a href="https://github.com/daydayup-xq/CellNet" target="_blank" rel="noopener noreferrer"><span class="eyebrow">A MODEL FOR DISCOVERY</span><h3>Foundation Model <span aria-hidden="true">↗</span></h3><p>Gene identity encoded in DNA. Practical panoramic learning through images. Explore expression and functional programmes in cellular context.</p></a>
+        <article>
+          <h3 data-zh="为什么要看整个细胞？">Why look at the whole cell?</h3>
+          <p data-zh="CellNet 用整幅转录组图像识别细胞状态。查询某个基因时，模型会结合它的 DNA 序列和整幅图像来描述这个基因。因此，同一个基因在不同细胞中可以有不同的特征。模型还能据此推断未测 RNA 的表达，预测遗传变异在不同细胞状态下的效应。">CellNet reads the entire transcriptome image to identify a cell’s state. It then combines a gene’s DNA sequence with that image, so the same gene can have different features in different cells. These features also help predict unmeasured RNA levels and how a genetic variant affects expression in each cell state.</p>
+        </article>
+        <article>
+          <h3 data-zh="怎样推断一条 RNA 的伙伴？">How does CellNet find RNA partners?</h3>
+          <p data-zh="研究人员把目标 RNA 与各个蛋白质编码基因在同一细胞环境中的特征进行比较，按相似度排列候选伙伴。以 MALAT1 为例，在血小板中排名靠前的是 PF4，在单核细胞中则是 LYZ。这些关联提示功能上的联系，不能证明分子直接结合。">Researchers rank protein-coding genes by how closely their features resemble those of the RNA of interest in the same cellular context. For MALAT1, PF4 ranks highly in platelets and LYZ in monocytes. These predictions suggest functional associations. Direct molecular binding would require separate evidence.</p>
+        </article>
+        <article>
+          <h3 data-zh="换一个环境，还能保留多少伙伴？">How many partners stay the same?</h3>
+          <p data-zh="研究人员分析了 25 个人体器官中的 15,638 条 RNA。他们为同一条 RNA 在两种细胞环境中各列出排名前 30 的编码伙伴，再数出两份名单共有的伙伴。例如，若有 24 个伙伴同时上榜，保留率就是 24 ÷ 30，即 80%。">The team examined 15,638 RNAs across 25 human organs. For each RNA, they compared its 30 highest-ranked coding partners in two cellular contexts. If 24 partners appear on both lists, for example, the retention rate is 24 out of 30, or 80%.</p>
+        </article>
+        <article>
+          <h3 data-zh="从稳定到可塑的连续谱从何而来？">What does partner retention reveal?</h3>
+          <p data-zh="校正检测率、表达广度和基因长度后，伙伴保留率呈连续分布。古老、必需的编码基因往往保留更多伙伴，增强子相关基因和许多非编码 RNA 则更常更换伙伴。在另一项独立分析的 12 例胶质母细胞瘤中，长链非编码 RNA 的伙伴保留率也都低于编码基因。">After accounting for detection rate, expression breadth and gene length, partner retention varied along a continuum. Ancient, essential coding genes often kept more partners. Enhancer-linked genes and many non-coding RNAs changed partners more frequently. A separate analysis found lower retention for long non-coding RNAs than for coding genes in all 12 glioblastomas studied.</p>
+        </article>
       </div>
     </section>
-    <details class="transcript" id="transcript"><summary><span>Inside the film</span><span aria-hidden="true">+</span></summary><ol id="transcript-list"></ol></details>
-    <footer class="film-footer"><p>Explore the work behind the film.</p><div><a href="../#method">The method ↗</a><a href="../#gallery">Image Atlas ↗</a><a href="https://github.com/daydayup-xq/CellNet" target="_blank" rel="noopener noreferrer">Code & model ↗</a></div></footer>
-    <noscript><p>This film uses JavaScript for playback. <a href="cellnet-film-en.mp4?v=7">Watch the MP4 version</a>.</p></noscript>
+    <details class="transcript" id="transcript" hidden>
+      <summary><span data-zh="逐章解读">Inside the film</span><span aria-hidden="true">+</span></summary>
+      <ol id="transcript-list"></ol>
+    </details>
+    <footer class="film-footer">
+      <p data-zh="了解短片背后的研究">Explore the work behind the film.</p>
+      <div>
+        <a href="../#method" data-zh="方法 ↗">The method ↗</a>
+        <a href="../#gallery" data-zh="图像图谱 ↗">Image Atlas ↗</a>
+        <a href="../#research" data-zh="研究 ↗">Research ↗</a>
+        <a href="https://github.com/daydayup-xq/CellNet" target="_blank" rel="noopener noreferrer" data-zh="代码与模型 ↗">Code &amp; model ↗</a>
+      </div>
+    </footer>
   </main>
 </body>
 </html>
