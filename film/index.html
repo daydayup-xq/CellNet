@@ -51,16 +51,16 @@
           <p data-zh="CellNet 用整幅转录组图像识别细胞状态。查询某个基因时，模型会结合它的 DNA 序列和整幅图像来描述这个基因。因此，同一个基因在不同细胞中可以有不同的特征。模型还能据此推断未测 RNA 的表达，预测遗传变异在不同细胞状态下的效应。">CellNet reads the entire transcriptome image to identify a cell’s state. It then combines a gene’s DNA sequence with that image, so the same gene can have different features in different cells. These features also help predict unmeasured RNA levels and how a genetic variant affects expression in each cell state.</p>
         </article>
         <article>
-          <h3 data-zh="怎样推断一条 RNA 的伙伴？">How does CellNet find RNA partners?</h3>
-          <p data-zh="研究人员把目标 RNA 与各个蛋白质编码基因在同一细胞环境中的特征进行比较，按相似度排列候选伙伴。以 MALAT1 为例，在血小板中排名靠前的是 PF4，在单核细胞中则是 LYZ。这些关联提示功能上的联系，不能证明分子直接结合。">Researchers rank protein-coding genes by how closely their features resemble those of the RNA of interest in the same cellular context. For MALAT1, PF4 ranks highly in platelets and LYZ in monocytes. These predictions suggest functional associations. Direct molecular binding would require separate evidence.</p>
+          <h3 data-zh="RNA 的“伙伴”是什么？">What is an RNA partner?</h3>
+          <p data-zh="CellNet 根据细胞里各种 RNA 的信息，预测哪些基因和这条 RNA 的功能有关。我们把这些基因叫作它的“伙伴”。例如，同样是 MALAT1，CellNet 在血小板里找到了 PF4，在单核细胞里找到了 LYZ。它们是否直接接触，还需要实验验证。">CellNet looks at the RNAs in a cell and predicts which genes have functions related to a particular RNA. We call those genes its partners. For the RNA called MALAT1, CellNet points to PF4 in platelets and LYZ in monocytes. A prediction alone cannot tell us whether the molecules bind to each other.</p>
         </article>
         <article>
-          <h3 data-zh="换一个环境，还能保留多少伙伴？">How many partners stay the same?</h3>
-          <p data-zh="研究人员分析了 25 个人体器官中的 15,638 条 RNA。他们为同一条 RNA 在两种细胞环境中各列出排名前 30 的编码伙伴，再数出两份名单共有的伙伴。例如，若有 24 个伙伴同时上榜，保留率就是 24 ÷ 30，即 80%。">The team examined 15,638 RNAs across 25 human organs. For each RNA, they compared its 30 highest-ranked coding partners in two cellular contexts. If 24 partners appear on both lists, for example, the retention rate is 24 out of 30, or 80%.</p>
+          <h3 data-zh="换一种细胞，伙伴还一样吗？">Which partners stay the same?</h3>
+          <p data-zh="选定一种 RNA，分别在两种细胞里找出与它关系最密切的 30 个基因。短片用两排点举例。青绿色线连起了两排共有的 24 个基因。每排剩下的 6 个橙色点，代表只在这份名单里出现的基因。">For the same RNA, CellNet lists the 30 most closely related genes in each of two cell types. In the example, teal lines connect the 24 genes on both lists. The six orange dots in each row are genes that appear only on that list.</p>
         </article>
         <article>
-          <h3 data-zh="从稳定到可塑的连续谱从何而来？">What does partner retention reveal?</h3>
-          <p data-zh="校正检测率、表达广度和基因长度后，伙伴保留率呈连续分布。古老、必需的编码基因往往保留更多伙伴，增强子相关基因和许多非编码 RNA 则更常更换伙伴。在另一项独立分析的 12 例胶质母细胞瘤中，长链非编码 RNA 的伙伴保留率也都低于编码基因。">After accounting for detection rate, expression breadth and gene length, partner retention varied along a continuum. Ancient, essential coding genes often kept more partners. Enhancer-linked genes and many non-coding RNAs changed partners more frequently. A separate analysis found lower retention for long non-coding RNAs than for coding genes in all 12 glioblastomas studied.</p>
+          <h3 data-zh="不同 RNA 的伙伴会变多少？">How much do partners change?</h3>
+          <p data-zh="研究人员用 CellNet 比较了 25 个人体器官中的 15,638 种 RNA。有的 RNA 几乎不换伙伴，有的换了很多，中间各种情况都有。研究人员还分析了 12 例胶质母细胞瘤。在每一例中，长链非编码 RNA 都比编码基因更常更换伙伴。">Researchers used CellNet to compare 15,638 RNAs across 25 human organs. Some kept nearly all their partners, others changed many, and the team saw every degree of change in between. In a separate study of 12 glioblastomas, long non-coding RNAs changed partners more often than protein-coding genes in every tumour.</p>
         </article>
       </div>
     </section>
