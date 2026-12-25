@@ -15,14 +15,21 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="Panoramic modelling of single-cell transcriptomes at scale with CellNet">
   <meta name="citation_author" content="Xiaoqing Lian">
-  <meta name="citation_author" content="Pei Liu">
+  <meta name="citation_author" content="Chen Lin">
   <meta name="citation_author" content="Jiahui Tan">
+  <meta name="citation_author" content="Zhenchao Tang">
   <meta name="citation_author" content="Luoda Tan">
   <meta name="citation_author" content="Chaoyi Li">
+  <meta name="citation_author" content="Zhonghao Ren">
+  <meta name="citation_author" content="Hongxin Xiang">
+  <meta name="citation_author" content="He Wang">
+  <meta name="citation_author" content="Xiang Pan">
   <meta name="citation_author" content="Quan Zou">
-  <meta name="citation_author" content="Chen Lin">
+  <meta name="citation_author" content="Tianxu Lv">
+  <meta name="citation_author" content="Pei Liu">
   <meta name="citation_author" content="Xiangxiang Zeng">
   <meta name="citation_publication_date" content="2026/10/15">
+  <meta name="citation_online_date" content="2026/12/24">
   <meta name="citation_arxiv_id" content="2610.21943">
   <meta name="citation_doi" content="10.48550/arXiv.2610.21943">
   <link rel="icon" href="../assets/cellnet-logo-transparent.png" type="image/png">
@@ -38,6 +45,7 @@
   "sameAs": "https://arxiv.org/abs/2610.21943",
   "identifier": "https://doi.org/10.48550/arXiv.2610.21943",
   "datePublished": "2026-10-15",
+  "dateModified": "2026-12-24",
   "author": [
     {
       "@type": "Person",
@@ -45,11 +53,15 @@
     },
     {
       "@type": "Person",
-      "name": "Pei Liu"
+      "name": "Chen Lin"
     },
     {
       "@type": "Person",
       "name": "Jiahui Tan"
+    },
+    {
+      "@type": "Person",
+      "name": "Zhenchao Tang"
     },
     {
       "@type": "Person",
@@ -61,11 +73,31 @@
     },
     {
       "@type": "Person",
+      "name": "Zhonghao Ren"
+    },
+    {
+      "@type": "Person",
+      "name": "Hongxin Xiang"
+    },
+    {
+      "@type": "Person",
+      "name": "He Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Xiang Pan"
+    },
+    {
+      "@type": "Person",
       "name": "Quan Zou"
     },
     {
       "@type": "Person",
-      "name": "Chen Lin"
+      "name": "Tianxu Lv"
+    },
+    {
+      "@type": "Person",
+      "name": "Pei Liu"
     },
     {
       "@type": "Person",
@@ -92,8 +124,8 @@
   <main id="paper" class="paper-main">
     <p class="eyebrow">CellNet · Research paper</p>
     <h1>Panoramic modelling of single-cell transcriptomes at scale with CellNet</h1>
-    <p class="paper-authors">Xiaoqing Lian, Pei Liu, Jiahui Tan, Luoda Tan, Chaoyi Li, Quan Zou, Chen Lin, Xiangxiang Zeng</p>
-    <p class="paper-status">Preprint · arXiv:2610.21943 · First submitted <time datetime="2026-10-15">15 October 2026</time></p>
+    <p class="paper-authors">Xiaoqing Lian<sup>†</sup>, Chen Lin<sup>†</sup>, Jiahui Tan, Zhenchao Tang, Luoda Tan, Chaoyi Li, Zhonghao Ren, Hongxin Xiang, He Wang, Xiang Pan, Quan Zou, Tianxu Lv<sup>*</sup>, Pei Liu<sup>*</sup>, Xiangxiang Zeng<sup>*</sup></p>
+    <p class="paper-status">Preprint · arXiv:2610.21943v3 [q-bio.GN] · Updated <time datetime="2026-12-24">24 December 2026</time> (first submitted <time datetime="2026-10-15">15 October 2026</time>) · <sup>†</sup> Equal contribution · <sup>*</sup> Corresponding authors</p>
     <nav class="paper-actions" aria-label="Paper resources">
       <a class="button primary" href="https://arxiv.org/abs/2610.21943">Read on arXiv ↗</a>
       <a class="button outline" href="https://arxiv.org/pdf/2610.21943">Full-text PDF ↗</a>
@@ -101,14 +133,14 @@
     </nav>
     <section aria-labelledby="abstract">
       <h2 id="abstract">Abstract</h2>
-      <p>Characterizing cellular diversity holistically is critical for understanding tissue development, identifying disease-associated cell populations, and investigating gene programmes linked to specialized functions. Recent advances in single-cell profiling have created unprecedented opportunities to uncover this diversity by providing a comprehensive view of the transcriptome. However, existing foundation models generally leverage only a restricted portion of this increasingly rich molecular information for cellular representation, as a trade-off for computational efficiency. Here we present CellNet, which enables panoramic modelling of single-cell transcriptomes by integrating DNA-derived gene identities and measured RNA expression into a shared image representation. Pretrained on 231 million image-based cell profiles from 40 species, CellNet improves the recognition of rare populations and condition-associated states in evaluated cohorts while retaining strong general cell representations. It predicts withheld coding-gene expression and selected non-coding targets in total-RNA data, and recovers lineage-specific expression patterns in spatial measurements. Prediction also extends across species, including to targets without expression exposure in pretraining. Its gene representations retrieve known non-coding modules and developmental or neural programmes, even from sparsely detected RNA queries. CellNet provides a foundation for cell-biology discoveries at the whole-transcriptome scale through its panoramic modelling of single-cell transcriptomes. The CellNet website is available at https://www.cellnet.top.</p>
+      <p>Building artificial intelligence virtual cells (AIVCs) that capture cell states and transitions across development, disease, and evolution requires whole-transcriptome modelling. Yet single-cell assays profile partial transcriptomes, and current foundation models further restrict coverage through gene subsampling, fixed vocabularies, or protein-only encodings. Here we present CellNet, a panoramic foundation model pretrained on 231 million cells spanning 40 species and &gt;1 million sequence-distinct genes. Pairing DNA-derived identities with full-transcriptome images for unified encoding and readout, CellNet resolves rare and stimulus-induced states, recovers unmeasured RNAs across platforms and species, and predicts state-dependent allelic effects. Across human organs and tumours, this panoramic view uncovers a continuous stability–plasticity spectrum: ancient, essential coding genes maintain stable promoter-driven networks under purifying selection, whereas enhancer-linked genes and non-coding RNAs rewire partnerships, illuminating development, evolution and cancer. Alongside open transcriptome-image, RNA-partner, and allelic-shift atlases (https://www.cellnet.top), CellNet advances AIVC modelling from fragmented gene subsets to the complete transcriptome.</p>
     </section>
     <section aria-labelledby="citation">
       <h2 id="citation">Citation</h2>
-      <p>Xiaoqing Lian, Pei Liu, Jiahui Tan, Luoda Tan, Chaoyi Li, Quan Zou, Chen Lin, Xiangxiang Zeng. <cite>Panoramic modelling of single-cell transcriptomes at scale with CellNet</cite>. arXiv:2610.21943 (2026). <a href="https://doi.org/10.48550/arXiv.2610.21943">doi:10.48550/arXiv.2610.21943</a>.</p>
+      <p>Xiaoqing Lian, Chen Lin, Jiahui Tan, Zhenchao Tang, Luoda Tan, Chaoyi Li, Zhonghao Ren, Hongxin Xiang, He Wang, Xiang Pan, Quan Zou, Tianxu Lv, Pei Liu, Xiangxiang Zeng. <cite>Panoramic modelling of single-cell transcriptomes at scale with CellNet</cite>. arXiv:2610.21943 [q-bio.GN] (2026). <a href="https://doi.org/10.48550/arXiv.2610.21943">doi:10.48550/arXiv.2610.21943</a>.</p>
       <pre><code>@misc{lian2026cellnet,
-  title = {Panoramic modelling of single-cell transcriptomes at scale with CellNet},
-  author = {Lian, Xiaoqing and Liu, Pei and Tan, Jiahui and Tan, Luoda and Li, Chaoyi and Zou, Quan and Lin, Chen and Zeng, Xiangxiang},
+  title = {Panoramic modelling of single-cell transcriptomes at scale with {CellNet}},
+  author = {Lian, Xiaoqing and Lin, Chen and Tan, Jiahui and Tang, Zhenchao and Tan, Luoda and Li, Chaoyi and Ren, Zhonghao and Xiang, Hongxin and Wang, He and Pan, Xiang and Zou, Quan and Lv, Tianxu and Liu, Pei and Zeng, Xiangxiang},
   year = {2026},
   eprint = {2610.21943},
   archivePrefix = {arXiv},
